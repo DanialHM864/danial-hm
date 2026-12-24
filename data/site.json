@@ -41,5 +41,12 @@
   },
   "support": {
     "paypal": "https://paypal.me/DanialHabibMoghaddam"
+  },
+  "mediaAssets": {
+    "portrait": "assets/danial-hm-portrait.jpg",
+    "squarePortrait": "assets/danial-hm-profile-2027.jpg",
+    "header": "assets/danial-hm-header.jpg",
+    "pressKit": "assets/Danial_HM_No_Grave_for_the_Wind_Press_Kit_2027.pdf",
+    "portraitCredit": "Danial HM — artist-approved, AI-assisted portrait based on original photographs"
   }
 }
