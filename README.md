@@ -1,5 +1,5 @@
-# Danial HM Official Website — Current Production
+# Danial HM Official Website — V4
 
-Updated August 20, 2026 for the new single **A Prayer Beneath the Ruins** (release: August 21, 2026).
+Production site: https://danialhm864.github.io/danial-hm/
 
-The site includes the official release page, current artwork, HyperFollow/Apple Music/Audiomack links, UPC/ISRC metadata, updated discography, EPK, media kit, sitemap, Open Graph and JSON-LD structured data.
+Updated 2026-12-24. Violet, warm yellow and graphite visual system; featured single **No Grave for the Wind** (scheduled for 8 January 2027). See `SITE-MAINTENANCE.md` for release editing and checks.

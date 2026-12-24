@@ -6,8 +6,8 @@
   "start_url": "/danial-hm/",
   "scope": "/danial-hm/",
   "display": "standalone",
-  "background_color": "#07070a",
-  "theme_color": "#8b5cf6",
+  "background_color": "#393a42",
+  "theme_color": "#393a42",
   "icons": [
     {
       "src": "assets/icon-192.png",

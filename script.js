@@ -3,10 +3,10 @@
 const GA_ID = window.DANIAL_GA_ID || "G-W52V4DZGMG";
 const CONSENT_KEY = "danial_hm_analytics_consent";
 
-// V3 runtime normalization for every page, including legacy release pages.
+// Shared runtime normalization for every page, including legacy release pages.
 document.body.classList.add("v3");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
-if (themeMeta) themeMeta.setAttribute("content", "#07070a");
+if (themeMeta) themeMeta.setAttribute("content", "#393a42");
 document.documentElement.style.colorScheme = "dark";
 
 const menuButton = document.querySelector("#menuButton");
@@ -72,6 +72,11 @@ if (menuButton && navigation) {
 }
 
 window.addEventListener("keydown", (event) => {
+  if (event.key === "Tab" && cookieBanner && !cookieBanner.hidden) {
+    const controls = [...cookieBanner.querySelectorAll("button, a[href]")];
+    if (controls.length && event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); controls.at(-1).focus(); }
+    else if (controls.length && !event.shiftKey && document.activeElement === controls.at(-1)) { event.preventDefault(); controls[0].focus(); }
+  }
   if (event.key === "Escape") {
     closeMenu();
     if (cookieBanner && !cookieBanner.hidden) closeCookieBanner();
@@ -139,10 +144,12 @@ function loadAnalytics() {
   window.gtag("js", new Date());
   window.gtag("config", GA_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
 }
+let previousFocus = null;
 function openCookieBanner() {
   if (!cookieBanner) return;
   cookieBanner.hidden = false;
   document.body.classList.add("cookie-open");
+  previousFocus = document.activeElement;
   const firstControl = cookieBanner.querySelector("button,a");
   if (firstControl) firstControl.focus();
 }
@@ -150,14 +157,16 @@ function closeCookieBanner() {
   if (!cookieBanner) return;
   cookieBanner.hidden = true;
   document.body.classList.remove("cookie-open");
+  if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
 }
 function setConsent(value) {
-  localStorage.setItem(CONSENT_KEY, value);
+  try { localStorage.setItem(CONSENT_KEY, value); } catch {}
   if (value === "granted") loadAnalytics();
   else if (typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage:"denied", ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied" });
   closeCookieBanner();
 }
-const savedConsent = localStorage.getItem(CONSENT_KEY);
+let savedConsent;
+try { savedConsent = localStorage.getItem(CONSENT_KEY); } catch {}
 if (savedConsent === "granted") loadAnalytics();
 else if (savedConsent !== "denied") window.setTimeout(openCookieBanner, 450);
 if (acceptAnalytics) acceptAnalytics.addEventListener("click", () => setConsent("granted"));
@@ -204,3 +213,27 @@ document.querySelectorAll(".copy-button").forEach((button) => {
     window.setTimeout(() => { button.textContent = original; button.classList.remove("copied"); }, 1800);
   });
 });
+
+
+// Release status changes by Vienna calendar date; links remain the verified HyperFollow URL.
+// A future streaming URL is never guessed. The scheduled date is the source of display state.
+(function () {
+  const targets = [...document.querySelectorAll('[data-release-status], [data-release-cta]')];
+  if (!targets.length) return;
+  const prefix = window.location.pathname.includes('/releases/') ? '../' : './';
+  const dateParts = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const part = key => dateParts.find(p=>p.type===key).value;
+  const today = `${part('year')}-${part('month')}-${part('day')}`;
+  const readable = iso => new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}).format(new Date(`${iso}T00:00:00Z`));
+  fetch(prefix+'data/releases.json', {cache:'no-store'}).then(response => {if(!response.ok) throw Error('Catalog unavailable');return response.json();}).then(data => {
+    for (const target of targets) {
+      const slug = target.dataset.releaseStatus || target.dataset.releaseCta;
+      const release = data.releases.find(item=>item.slug===slug);
+      if(!release) continue;
+      const launched = today >= release.releaseDate;
+      const preorder = release.preorderDate && today >= release.preorderDate;
+      if(target.hasAttribute('data-release-status')) target.textContent = `${launched?'Release date':preorder?'Pre-order period · release':'Upcoming'} · ${readable(release.releaseDate)}`;
+      if(target.hasAttribute('data-release-cta')) target.textContent = launched ? 'Find listening links' : 'Pre-save on Spotify';
+    }
+  }).catch(()=>{});
+})();
