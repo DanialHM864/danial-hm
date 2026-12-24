@@ -1,81 +1,39 @@
-# Danial HM Website — V3 Maintenance
+# Danial HM Website — V4 Maintenance
 
-This file is the quick operating guide for future updates.
+Production: https://danialhm864.github.io/danial-hm/
 
-## Single source files
+## Single source of editorial facts
 
-- `data/site.json` — artist identity, official links, visual tokens and website settings.
-- `data/releases.json` — release dates, cover paths, credits and platform links.
-- `data/press.json` — press coverage for releases.
+- `data/site.json`: artist identity, verified official links, PayPal and visual palette.
+- `data/releases.json`: releases, release dates, cover filenames, credits and platform URLs. `featuredSlug` selects which release is excluded from the archive and featured separately.
+- `data/press.json`: press coverage, only published/verified articles.
 
-Keep these files factually correct first. They are the canonical editorial data store for the site.
+## Release workflow
 
-## Adding a new release
+1. Place the original square cover in `assets/`, retaining its natural dimensions. If optimizing for web, use high-quality JPEG with no cropping or resizing, and verify visual quality. Never substitute a different cover.
+2. Add a new release object to `data/releases.json` with upload, pre-order, release date, UPC, ISRC, artwork and confirmed URLs. Set `featuredSlug` if it is the featured release. Do not invent streaming URLs. Use HyperFollow when individual platform URLs are not available.
+3. Create a permanent `releases/<slug>.html` page using `releases/no-grave-for-the-wind.html` as a reference. Use the actual title and unique canonical, description, Open Graph, Twitter and JSON-LD metadata. Date-sensitive labels and CTA should use `data-release-status="<slug>"` and `data-release-cta="<slug>"` and have sensible static fallback text.
+4. Update the featured section on Home, Music, EPK, Media Kit and the media credit. Maintain the static archive fallback in Music and its ItemList so indexing and no-JavaScript browsers work. Catalog JS renders the archive from JSON automatically; do not delete the static fallback.
+5. Update `sitemap.xml` with the canonical URL and real modification dates. Also update page-level `dateModified` metadata for changed pages.
+6. Run `python3 tools/validate_site.py` from the repository root, and inspect desktop and mobile layouts before merging.
 
-1. Upload the high-resolution square cover to `assets/` using a simple permanent filename.
-2. Add the release to `data/releases.json`.
-3. Create `releases/<slug>.html` using the current release-page structure.
-4. Add the release card to `music.html` and, if current, to `index.html` / `epk.html` / `media-kit.html`.
-5. Add the canonical URL to `sitemap.xml` with the true modification date.
-6. Add canonical, Open Graph, Twitter Card and `MusicRecording` JSON-LD metadata.
-7. Validate internal links and artwork paths before deployment.
+### No Grave for the Wind
 
-## Adding press coverage
+- Upload: 23 December 2026; pre-order: 31 December 2026; scheduled release: 8 January 2027.
+- Status and HyperFollow button text change automatically by Vienna calendar date. HyperFollow remains the only confirmed smart link; replace or supplement it with confirmed direct platform URLs when available. The runtime does not verify whether those services have published the track.
 
-1. Add the article to `data/press.json` first.
-2. Add it to `press.html` newest-first.
-3. If it belongs to a release, add it to that release page and its `subjectOf` structured data.
-4. Refresh selected press on Home/EPK only when the new feature is stronger or newer than an existing selection.
-5. Update `lastmod` only on pages that actually changed.
+## Visual system
 
-## Design rules
+Gray/graphite provides the canvas; violet (\#ae8aef / \#d1baff) is the artist signature; warm yellow (\#f4d45b) identifies primary actions. Keep artwork true to the original. CSS tokens live in style.css and v3.css (V4 overrides at the end). Change the cache version query on styles/scripts after future design changes.
 
-Primary identity: purple-led cinematic nocturnal minimalism.
+## Press and support
 
-- Purple is the signature.
-- Black/charcoal is the visual ground.
-- Blue supports cool depth.
-- Yellow and orange are small accents, not dominant fills.
-- Keep generous negative space.
-- Avoid template-like gradients, excessive glow or crowded cards.
-- Maintain readable contrast and visible keyboard focus.
+Add coverage in `data/press.json` and the relevant HTML archive/release pages; update structured data only with confirmed published features. Support is present in static primary and footer navigation, including release pages. PayPal: https://paypal.me/DanialHabibMoghaddam. Keep the link verified as belonging to the artist.
 
-## Editorial voice
+## Search Console and deployment
 
-Write simply, warmly and precisely. The site may carry contemplative depth, but the surface language should remain natural and easy to read. Avoid exaggerated claims, inflated spiritual language, generic marketing phrases and unnecessary technical vocabulary.
+Production sitemap: https://danialhm864.github.io/danial-hm/sitemap.xml
 
-## SEO checklist
+Use the URL-prefix property https://danialhm864.github.io/danial-hm/ and submit the full sitemap URL or its relative path `sitemap.xml` there. Confirm actual HTTP 200, XML content and correct canonical paths after deployment; do not repeatedly delete/re-add an entry just to refresh it. The project-path robots.txt references the sitemap, but search engines fetch the robots file at the origin root (https://danialhm864.github.io/robots.txt); a project-level file alone does not establish a root-level robots policy. Keep the Google verification file intact. The website cannot change Search Console's private status; verify there independently.
 
-Every indexable page needs:
-
-- One unique `<title>`.
-- One accurate meta description.
-- One canonical URL.
-- Open Graph title, description, URL and image.
-- Twitter Card metadata.
-- A meaningful H1.
-- Useful internal links.
-- Descriptive image alt text.
-- Relevant Schema.org JSON-LD without unsupported claims.
-
-Do not index `404.html` or temporary preview pages.
-
-## Sitemap / Search Console
-
-Production sitemap URL:
-
-`https://danialhm864.github.io/danial-hm/sitemap.xml`
-
-`robots.txt` must point to exactly that URL.
-
-In the existing URL-prefix Search Console property for `https://danialhm864.github.io/danial-hm/`, submit `sitemap.xml` as the sitemap path rather than repeatedly deleting and recreating the same entry. Before resubmitting, confirm the production URL loads as XML over HTTPS and does not redirect to an HTML error page.
-
-## Before merging V3 to main
-
-- Check Home, Music, About, Press, EPK, Media Kit, Contact, Support, Privacy and 404 on desktop and mobile widths.
-- Check every release page.
-- Confirm no broken internal links.
-- Confirm the latest cover is sharp and uses the intended asset.
-- Confirm consent mode and analytics still behave correctly.
-- Confirm `robots.txt`, `sitemap.xml` and `site.webmanifest` load directly.
-- Run a final metadata/structured-data audit.
+Check every page, consent controls, responsive navigation and all assets. Do not index 404, verification files, or previews. Only load optional analytics after consent. Use a pull request and preserve prior production history.
