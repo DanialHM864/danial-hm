@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.4",
-  "lastUpdated": "2026-08-21",
+  "lastUpdated": "2026-12-31",
   "releases": {
     "trace-of-a-gazelle": {
       "title": "Trace of a Gazelle",
@@ -71,5 +71,21 @@
         }
       ]
     }
-  }
+  },
+  "interviews": [
+    {
+      "publisher": "Celler Presse | CP Global Sounds",
+      "date": "2026-12-31",
+      "headline": "Danial HM im CP-Interview: Mit der Setar zur Freiheit",
+      "headlineEnglish": "Danial HM in the CP Interview: Finding Freedom in the Setar",
+      "url": "https://celler-presse.de/2026/12/31/danial-hm-im-cp-interview-mit-der-setar-zur-freiheit/",
+      "urlEnglish": "https://celler-presse.de/2026/12/31/danial-hm-im-cp-interview-mit-der-setar-zur-freiheit/?cpgs_lang=en",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "summary": "An extended interview tracing Danial HM’s childhood in Tehran, his musical roots, life in Vienna, and the relationship between silence, inner freedom and the upcoming single No Grave for the Wind.",
+      "relatedRelease": "no-grave-for-the-wind"
+    }
+  ]
 }
